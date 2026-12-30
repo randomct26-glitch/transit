@@ -32,6 +32,10 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+.env
+.env.*
+dart_defines.json
+!dart_defines.example.json
 
 # Symbolication related
 app.*.symbols

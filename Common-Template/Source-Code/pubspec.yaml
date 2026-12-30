@@ -30,8 +30,13 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  go_router: ^18.2.1
+  http: ^1.7.0
   material_ui: ^1.14.0
+  path: ^1.9.1
   shared_preferences: ^2.5.3
+  sqflite: ^2.4.8
+  supabase_flutter: ^2.18.6
 dev_dependencies:
   flutter_test:
     sdk: flutter
