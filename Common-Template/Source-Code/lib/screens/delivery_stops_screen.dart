@@ -14,9 +14,8 @@ class DeliveryStopsScreen extends StatelessWidget {
         children: [
           Text(
             '4 stops in Central Market',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-            ),
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 12),
           const _StopCard(
@@ -73,17 +72,16 @@ class _StopCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: next ? colors.primary : colors.surfaceContainerHighest,
+          backgroundColor: next
+              ? colors.primary
+              : colors.surfaceContainerHighest,
           foregroundColor: next ? colors.onPrimary : colors.onSurfaceVariant,
           child: Text('$number'),
         ),
         title: Text(address),
         subtitle: Text('Parcel $parcel'),
         trailing: next
-            ? FilledButton(
-                onPressed: () {},
-                child: const Text('Start'),
-              )
+            ? FilledButton(onPressed: () {}, child: const Text('Start'))
             : const Icon(Icons.chevron_right),
       ),
     );

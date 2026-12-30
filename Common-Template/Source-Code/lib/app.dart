@@ -55,8 +55,7 @@ class TransitzoneApp extends StatelessWidget {
           return '/route';
         }
 
-        if (auth.role == 'customer' &&
-            (state.uri.path == '/admin' || state.uri.path == '/route')) {
+        if (auth.role == 'customer' && state.uri.path == '/admin') {
           return '/';
         }
 
@@ -161,8 +160,7 @@ class TransitzoneApp extends StatelessWidget {
                 routes: [
                   GoRoute(
                     path: '/admin/deliveries',
-                    builder: (context, state) =>
-                        const AdminDeliveriesScreen(),
+                    builder: (context, state) => const AdminDeliveriesScreen(),
                   ),
                 ],
               ),
@@ -170,8 +168,7 @@ class TransitzoneApp extends StatelessWidget {
                 routes: [
                   GoRoute(
                     path: '/admin/personnel',
-                    builder: (context, state) =>
-                        const AdminPersonnelScreen(),
+                    builder: (context, state) => const AdminPersonnelScreen(),
                   ),
                 ],
               ),
@@ -189,8 +186,7 @@ class TransitzoneApp extends StatelessWidget {
                 routes: [
                   GoRoute(
                     path: '/route/stops',
-                    builder: (context, state) =>
-                        const DeliveryStopsScreen(),
+                    builder: (context, state) => const DeliveryStopsScreen(),
                   ),
                 ],
               ),
@@ -198,8 +194,7 @@ class TransitzoneApp extends StatelessWidget {
                 routes: [
                   GoRoute(
                     path: '/earnings',
-                    builder: (context, state) =>
-                        const DeliveryEarningsScreen(),
+                    builder: (context, state) => const DeliveryEarningsScreen(),
                   ),
                 ],
               ),
@@ -219,8 +214,7 @@ class TransitzoneApp extends StatelessWidget {
                 routes: [
                   GoRoute(
                     path: '/create',
-                    builder: (context, state) =>
-                        const CreateDeliveryScreen(),
+                    builder: (context, state) => const CreateDeliveryScreen(),
                   ),
                 ],
               ),
