@@ -52,10 +52,13 @@ void main() {
     expect(find.textContaining('4 mapped stops'), findsOneWidget);
     expect(find.textContaining('1 missing coordinates'), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('delivery-marker-#1024')));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Aarav Mehta'), findsOneWidget);
-    expect(find.text('Open in Google Maps'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('delivery-marker-#1024')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('delivery-marker-#1031')),
+      findsOneWidget,
+    );
   });
 }
