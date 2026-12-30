@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:go_router/go_router.dart';
 
 import '../widgets/app_status_pill.dart';
 
@@ -35,7 +36,11 @@ class DashboardScreen extends StatelessWidget {
               ),
               CircleAvatar(
                 backgroundColor: colors.primaryContainer,
-                child: Icon(Icons.person_outline, color: colors.primary),
+                child: IconButton(
+                  tooltip: 'Account',
+                  onPressed: () => context.go('/account'),
+                  icon: Icon(Icons.person_outline, color: colors.primary),
+                ),
               ),
             ],
           ),

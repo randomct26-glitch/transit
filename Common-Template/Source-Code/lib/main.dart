@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
 import 'config/app_config.dart';
+import 'services/auth_controller.dart';
 import 'services/app_database.dart';
 
 Future<void> main() async {
@@ -20,5 +21,5 @@ Future<void> main() async {
     await AppDatabase.instance.database;
   }
 
-  runApp(const TransitzoneApp());
+  runApp(TransitzoneApp(auth: AuthController()));
 }

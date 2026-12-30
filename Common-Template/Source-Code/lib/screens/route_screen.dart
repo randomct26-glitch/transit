@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:go_router/go_router.dart';
 
 class RouteScreen extends StatelessWidget {
   const RouteScreen({super.key});
@@ -8,7 +9,16 @@ class RouteScreen extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('My area route')),
+      appBar: AppBar(
+        title: const Text('My area route'),
+        actions: [
+          IconButton(
+            tooltip: 'Account',
+            onPressed: () => context.go('/account'),
+            icon: const Icon(Icons.person_outline),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
