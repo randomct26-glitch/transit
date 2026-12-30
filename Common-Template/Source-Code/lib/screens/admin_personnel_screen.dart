@@ -71,6 +71,31 @@ class _AdminPersonnelScreenState extends State<AdminPersonnelScreen> {
         person.phone.contains(query);
   }).toList();
 
+  _DeliveryPerson _deliveryPersonFromRecord(DeliveryPersonnelRecord record) {
+    return _DeliveryPerson(
+      id: record.id,
+      name: record.name,
+      phone: record.phone,
+      area: record.area,
+      postalCode: record.postalCode,
+      active: record.active,
+    );
+  }
+
+  DeliveryPersonnelRecord _recordFromDeliveryPerson({
+    required String id,
+    required _DeliveryPerson person,
+  }) {
+    return DeliveryPersonnelRecord(
+      id: id,
+      name: person.name,
+      phone: person.phone,
+      area: person.area,
+      postalCode: person.postalCode,
+      active: person.active,
+    );
+  }
+
   Future<void> _openPersonForm({int? index}) async {
     final person = index == null ? null : _people[index];
     final result = await showDialog<_DeliveryPerson>(
@@ -159,6 +184,9 @@ class _AdminPersonnelScreenState extends State<AdminPersonnelScreen> {
 
     if (confirm != true) return;
     setState(() => _people.removeAt(index));
+    if (AppConfig.isSupabaseConfigured && person.id.isNotEmpty) {
+      unawaited(DeliveryPersonnelService().remove(person.id));
+    }
   }
 
   @override
@@ -444,9 +472,16 @@ class _PersonnelFormDialogState extends State<_PersonnelFormDialog> {
             Navigator.pop(
               context,
               _DeliveryPerson(
+                id: widget.person?.id ?? '',
                 name: _name.text.trim(),
                 phone: _phone.text.trim(),
                 area: _area,
+                postalCode: switch (_area) {
+                  'Central Market' => '110001',
+                  'Station Road' => '110002',
+                  'Old Town' => '110006',
+                  _ => '',
+                },
                 active: _active,
               ),
             );

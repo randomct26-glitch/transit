@@ -71,9 +71,11 @@ class _DeliveryMapScreenState extends State<DeliveryMapScreen> {
 
   List<LatLng> _routePoints() {
     final ordered = [..._located];
-    if (ordered.length < 2) return ordered.map((delivery) {
-      return LatLng(delivery.latitude!, delivery.longitude!);
-    }).toList();
+    if (ordered.length < 2) {
+      return ordered.map((delivery) {
+        return LatLng(delivery.latitude!, delivery.longitude!);
+      }).toList();
+    }
 
     final route = <DeliveryForGrouping>[ordered.removeAt(0)];
     while (ordered.isNotEmpty) {
@@ -129,7 +131,7 @@ class _DeliveryMapScreenState extends State<DeliveryMapScreen> {
             options: MapOptions(
               initialCenter: initial,
               initialZoom: 12,
-              onTap: (_, __) => setState(() => _selected = null),
+              onTap: (_, _) => setState(() => _selected = null),
             ),
             children: [
               TileLayer(

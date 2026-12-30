@@ -59,11 +59,15 @@ abstract final class AreaGroupingService {
             delivery.longitude == null) {
           return false;
         }
+        final seedLatitude = seed.latitude!;
+        final seedLongitude = seed.longitude!;
+        final deliveryLatitude = delivery.latitude!;
+        final deliveryLongitude = delivery.longitude!;
         final distance = haversineKm(
-          seed.latitude,
-          seed.longitude,
-          delivery.latitude,
-          delivery.longitude,
+          seedLatitude,
+          seedLongitude,
+          deliveryLatitude,
+          deliveryLongitude,
         );
         if (distance <= proximityRadiusKm) {
           members.add(delivery);
