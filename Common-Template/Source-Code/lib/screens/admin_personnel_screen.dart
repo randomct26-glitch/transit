@@ -1,4 +1,8 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
+import '../config/app_config.dart';
+import '../services/delivery_personnel_service.dart';
 
 class AdminPersonnelScreen extends StatefulWidget {
   const AdminPersonnelScreen({super.key});
@@ -10,26 +14,54 @@ class AdminPersonnelScreen extends StatefulWidget {
 class _AdminPersonnelScreenState extends State<AdminPersonnelScreen> {
   final List<_DeliveryPerson> _people = [
     const _DeliveryPerson(
+      id: '',
       name: 'Rohit Kumar',
       phone: '+91 98765 43210',
       area: 'Central Market',
+      postalCode: '110001',
       active: true,
     ),
     const _DeliveryPerson(
+      id: '',
       name: 'Priya Shah',
       phone: '+91 98765 43211',
       area: 'Station Road',
+      postalCode: '110002',
       active: true,
     ),
     const _DeliveryPerson(
+      id: '',
       name: 'Arjun Mehta',
       phone: '+91 98765 43212',
       area: 'Old Town',
+      postalCode: '110006',
       active: false,
     ),
   ];
 
   String _search = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSupabasePersonnel();
+  }
+
+  Future<void> _loadSupabasePersonnel() async {
+    if (!AppConfig.isSupabaseConfigured) return;
+
+    try {
+      final records = await DeliveryPersonnelService().list();
+      if (!mounted) return;
+      setState(() {
+        _people
+          ..clear()
+          ..addAll(records.map(_deliveryPersonFromRecord));
+      });
+    } catch (_) {
+      // Keep the local preview dataset if Supabase is unreachable.
+    }
+  }
 
   List<_DeliveryPerson> get _filteredPeople => _people.where((person) {
     final query = _search.trim().toLowerCase();
@@ -56,6 +88,28 @@ class _AdminPersonnelScreenState extends State<AdminPersonnelScreen> {
       }
     });
 
+    if (AppConfig.isSupabaseConfigured) {
+      try {
+        final record = _recordFromDeliveryPerson(
+          id: index == null ? '' : result.id,
+          person: result,
+        );
+        if (index == null) {
+          await DeliveryPersonnelService().create(record);
+        } else {
+          await DeliveryPersonnelService().update(record);
+        }
+        await _loadSupabasePersonnel();
+      } catch (_) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Saved locally, but Supabase could not be updated'),
+          ),
+        );
+      }
+    }
+
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -67,10 +121,20 @@ class _AdminPersonnelScreenState extends State<AdminPersonnelScreen> {
   }
 
   void _setActive(int index, bool active) {
-    setState(() {
-      final person = _people[index];
-      _people[index] = person.copyWith(active: active);
-    });
+    final person = _people[index];
+    setState(() => _people[index] = person.copyWith(active: active));
+    if (AppConfig.isSupabaseConfigured && person.id.isNotEmpty) {
+      unawaited(
+        active
+            ? DeliveryPersonnelService().update(
+                _recordFromDeliveryPerson(
+                  id: person.id,
+                  person: person.copyWith(active: true),
+                ),
+              )
+            : DeliveryPersonnelService().deactivate(person.id),
+      );
+    }
   }
 
   Future<void> _removePerson(int index) async {
@@ -230,27 +294,34 @@ class _PersonnelRow extends StatelessWidget {
 
 class _DeliveryPerson {
   const _DeliveryPerson({
+    required this.id,
     required this.name,
     required this.phone,
     required this.area,
+    required this.postalCode,
     required this.active,
   });
 
+  final String id;
   final String name;
   final String phone;
   final String area;
+  final String postalCode;
   final bool active;
 
   _DeliveryPerson copyWith({
     String? name,
     String? phone,
     String? area,
+    String? postalCode,
     bool? active,
   }) {
     return _DeliveryPerson(
+      id: id,
       name: name ?? this.name,
       phone: phone ?? this.phone,
       area: area ?? this.area,
+      postalCode: postalCode ?? this.postalCode,
       active: active ?? this.active,
     );
   }

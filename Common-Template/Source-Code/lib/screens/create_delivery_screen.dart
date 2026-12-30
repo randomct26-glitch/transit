@@ -1,7 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 
-class CreateDeliveryScreen extends StatelessWidget {
+class CreateDeliveryScreen extends StatefulWidget {
   const CreateDeliveryScreen({super.key});
+
+  @override
+  State<CreateDeliveryScreen> createState() => _CreateDeliveryScreenState();
+}
+
+class _CreateDeliveryScreenState extends State<CreateDeliveryScreen> {
+  final _postalCodeController = TextEditingController();
+  String _area = 'Central Market';
+
+  @override
+  void dispose() {
+    _postalCodeController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +48,7 @@ class CreateDeliveryScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
-            initialValue: 'Central Market',
+            initialValue: _area,
             decoration: const InputDecoration(
               labelText: 'Delivery area',
               prefixIcon: Icon(Icons.map_outlined),
@@ -50,7 +64,18 @@ class CreateDeliveryScreen extends StatelessWidget {
               ),
               DropdownMenuItem(value: 'Old Town', child: Text('Old Town')),
             ],
-            onChanged: (_) {},
+            onChanged: (value) {
+              if (value != null) setState(() => _area = value);
+            },
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _postalCodeController,
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(
+              labelText: 'Postal code',
+              prefixIcon: Icon(Icons.markunread_mailbox_outlined),
+            ),
           ),
           const SizedBox(height: 12),
           const TextField(

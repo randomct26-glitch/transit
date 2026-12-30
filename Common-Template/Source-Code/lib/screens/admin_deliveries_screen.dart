@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../services/area_grouping_service.dart';
 
 class AdminDeliveriesScreen extends StatelessWidget {
   const AdminDeliveriesScreen({super.key});
@@ -6,6 +7,37 @@ class AdminDeliveriesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final deliveries = const [
+      DeliveryForGrouping(
+        id: '#1024',
+        area: 'Central Market',
+        postalCode: '110001',
+        latitude: 28.6328,
+        longitude: 77.2197,
+      ),
+      DeliveryForGrouping(
+        id: '#1028',
+        area: 'Central Market',
+        postalCode: '110001',
+        latitude: 28.6350,
+        longitude: 77.2210,
+      ),
+      DeliveryForGrouping(
+        id: '#1031',
+        area: 'Station Road',
+        postalCode: '110002',
+        latitude: 28.6450,
+        longitude: 77.2150,
+      ),
+      DeliveryForGrouping(
+        id: '#1034',
+        area: 'Old Town',
+        postalCode: '110006',
+        latitude: 28.6507,
+        longitude: 77.2334,
+      ),
+    ];
+    final groups = AreaGroupingService.group(deliveries);
 
     return Scaffold(
       appBar: AppBar(title: const Text('All deliveries')),
@@ -17,29 +49,38 @@ class AdminDeliveriesScreen extends StatelessWidget {
             style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
           ),
           const SizedBox(height: 10),
-          const _DeliveryRow(
-            id: '#1024',
-            area: 'Central Market',
-            status: 'In transit',
-            statusColor: 0,
-          ),
-          const _DeliveryRow(
-            id: '#1028',
-            area: 'Central Market',
-            status: 'Pending',
-            statusColor: 1,
-          ),
-          const _DeliveryRow(
-            id: '#1031',
-            area: 'Station Road',
-            status: 'Completed',
-            statusColor: 2,
-          ),
-          const _DeliveryRow(
-            id: '#1034',
-            area: 'Old Town',
-            status: 'Pending',
-            statusColor: 1,
+          ...groups.map(
+            (group) => Card(
+              margin: const EdgeInsets.only(bottom: 12),
+              child: ExpansionTile(
+                leading: CircleAvatar(
+                  backgroundColor: colors.primaryContainer,
+                  child: Text(
+                    '${group.count}',
+                    style: TextStyle(
+                      color: colors.primary,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                title: Text(
+                  group.area,
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+                subtitle: Text(
+                  '${group.postalCodes.join(', ')} • ${group.count} deliveries',
+                ),
+                children: group.deliveries
+                    .map(
+                      (delivery) => ListTile(
+                        title: Text(delivery.id),
+                        subtitle: Text(delivery.postalCode),
+                        trailing: const Icon(Icons.chevron_right),
+                      ),
+                    )
+                    .toList(),
+              ),
+            ),
           ),
           const SizedBox(height: 8),
           Text(
