@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../widgets/app_empty_view.dart';
+
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});
 
@@ -7,7 +9,11 @@ class HistoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('History')),
-      body: const Center(child: Text('No saved calculations')),
+      body: const AppEmptyView(
+        icon: Icons.history_outlined,
+        title: 'No deliveries yet',
+        message: 'Your active and completed deliveries will appear here.',
+      ),
     );
   }
 }

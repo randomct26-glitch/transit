@@ -6,6 +6,7 @@ import 'screens/dashboard_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
 import 'theme/app_theme.dart';
+import 'widgets/app_error_view.dart';
 
 class TransitzoneApp extends StatelessWidget {
   const TransitzoneApp({super.key});
@@ -14,6 +15,11 @@ class TransitzoneApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final router = GoRouter(
       initialLocation: '/',
+      errorBuilder: (context, state) => AppErrorView(
+        title: 'Page unavailable',
+        message: 'We could not open "${state.uri.path}".',
+        onRetry: () => context.go('/'),
+      ),
       routes: [
         StatefulShellRoute.indexedStack(
           builder: (context, state, navigationShell) {
