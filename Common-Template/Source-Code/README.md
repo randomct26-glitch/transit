@@ -1,34 +1,16 @@
-# Source-Code/
+# Source-Code
 
-The Flutter application lives here. All `flutter` commands run from this folder.
-
-```powershell
-cd Source-Code
-flutter pub get
-flutter run -d chrome --web-port=8080
-flutter run            # Android device / emulator
-flutter build apk --release
-```
-
-## Transitzone environment configuration
-
-Copy `dart_defines.example.json` to `dart_defines.json`, replace the placeholder
-values, and run Flutter with:
+The React Native app is in `mobile/`. The existing Flutter sources and build
+outputs are retained for repository compatibility and are no longer the app stack.
 
 ```powershell
-flutter run --dart-define-from-file=dart_defines.json
-flutter build apk --release --dart-define-from-file=dart_defines.json
+cd mobile
+npm install
+npm run typecheck
+npm run web
+npm run android
 ```
 
-`dart_defines.json` is ignored by Git. Supabase and API credentials must never be
-committed. Use the Supabase anon key only in the client; keep service-role secrets
-on FastAPI or Supabase server-side services.
-
-## Starting a new project here
-
-If this folder is empty, scaffold the app in place:
-
-```powershell
-flutter create . --project-name transitzone --org com.transitzone --platforms=android,web
-```
+Copy `mobile/.env.example` to `.env` and configure Supabase/Auth and FastAPI
+values only as local environment variables. Never commit credentials.
 
