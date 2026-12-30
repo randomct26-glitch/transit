@@ -3,8 +3,8 @@ import 'package:go_router/go_router.dart';
 
 import 'screens/create_delivery_screen.dart';
 import 'screens/dashboard_screen.dart';
-import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
+import 'screens/route_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/app_error_view.dart';
 
@@ -35,8 +35,8 @@ class TransitzoneApp extends StatelessWidget {
                     label: 'Home',
                   ),
                   NavigationDestination(
-                    icon: Icon(Icons.calculate_outlined),
-                    selectedIcon: Icon(Icons.calculate),
+                    icon: Icon(Icons.add_box_outlined),
+                    selectedIcon: Icon(Icons.add_box),
                     label: 'New Delivery',
                   ),
                   NavigationDestination(
@@ -45,9 +45,9 @@ class TransitzoneApp extends StatelessWidget {
                     label: 'History',
                   ),
                   NavigationDestination(
-                    icon: Icon(Icons.menu_book_outlined),
-                    selectedIcon: Icon(Icons.menu_book),
-                    label: 'Guide',
+                    icon: Icon(Icons.route_outlined),
+                    selectedIcon: Icon(Icons.route),
+                    label: 'My Route',
                   ),
                 ],
               ),
@@ -83,8 +83,8 @@ class TransitzoneApp extends StatelessWidget {
             StatefulShellBranch(
               routes: [
                 GoRoute(
-                  path: '/guide',
-                  builder: (context, state) => const GuideScreen(),
+                  path: '/route',
+                  builder: (context, state) => const RouteScreen(),
                 ),
               ],
             ),

@@ -33,6 +33,26 @@ class CreateDeliveryScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
+          DropdownButtonFormField<String>(
+            initialValue: 'Central Market',
+            decoration: const InputDecoration(
+              labelText: 'Delivery area',
+              prefixIcon: Icon(Icons.map_outlined),
+            ),
+            items: const [
+              DropdownMenuItem(
+                value: 'Central Market',
+                child: Text('Central Market'),
+              ),
+              DropdownMenuItem(
+                value: 'Station Road',
+                child: Text('Station Road'),
+              ),
+              DropdownMenuItem(value: 'Old Town', child: Text('Old Town')),
+            ],
+            onChanged: (_) {},
+          ),
+          const SizedBox(height: 12),
           const TextField(
             decoration: InputDecoration(
               labelText: 'Delivery address',

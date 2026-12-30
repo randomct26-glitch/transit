@@ -7,7 +7,7 @@ void main() {
     await tester.pumpWidget(const TransitzoneApp());
     expect(find.text('Transitzone'), findsOneWidget);
     expect(find.text('New Delivery'), findsOneWidget);
-    expect(find.text('History'), findsOneWidget);
-    expect(find.text('Guide'), findsOneWidget);
+    expect(find.text('My Route'), findsOneWidget);
+    expect(find.text('Today’s area route'), findsOneWidget);
   });
 }
