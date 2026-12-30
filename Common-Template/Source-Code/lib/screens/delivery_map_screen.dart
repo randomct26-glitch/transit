@@ -210,6 +210,7 @@ class _DeliveryMapScreenState extends State<DeliveryMapScreen> {
       height: isNext ? 48 : 42,
       alignment: Alignment.topCenter,
       child: GestureDetector(
+        key: ValueKey('delivery-marker-${delivery.id}'),
         onTap: () => _selectDelivery(delivery),
         child: Container(
           decoration: BoxDecoration(
