@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
-import 'screens/calculator_screen.dart';
+import 'screens/create_delivery_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
@@ -37,7 +37,7 @@ class TransitzoneApp extends StatelessWidget {
                   NavigationDestination(
                     icon: Icon(Icons.calculate_outlined),
                     selectedIcon: Icon(Icons.calculate),
-                    label: 'Calculate',
+                    label: 'New Delivery',
                   ),
                   NavigationDestination(
                     icon: Icon(Icons.history_outlined),
@@ -59,7 +59,7 @@ class TransitzoneApp extends StatelessWidget {
                 GoRoute(
                   path: '/',
                   builder: (context, state) => DashboardScreen(
-                    onCalculate: () => context.go('/calculate'),
+                    onCreateDelivery: () => context.go('/create'),
                   ),
                 ),
               ],
@@ -67,8 +67,8 @@ class TransitzoneApp extends StatelessWidget {
             StatefulShellBranch(
               routes: [
                 GoRoute(
-                  path: '/calculate',
-                  builder: (context, state) => const CalculatorScreen(),
+                  path: '/create',
+                  builder: (context, state) => const CreateDeliveryScreen(),
                 ),
               ],
             ),

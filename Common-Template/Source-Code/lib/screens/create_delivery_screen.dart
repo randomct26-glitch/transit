@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
-class CalculatorScreen extends StatelessWidget {
-  const CalculatorScreen({super.key});
+class CreateDeliveryScreen extends StatelessWidget {
+  const CreateDeliveryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Delivery calculator')),
+      appBar: AppBar(title: const Text('New delivery')),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [

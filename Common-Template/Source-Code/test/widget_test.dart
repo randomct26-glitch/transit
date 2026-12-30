@@ -6,7 +6,7 @@ void main() {
   testWidgets('App shell renders navigation', (tester) async {
     await tester.pumpWidget(const TransitzoneApp());
     expect(find.text('Transitzone'), findsOneWidget);
-    expect(find.text('Calculate'), findsOneWidget);
+    expect(find.text('New Delivery'), findsOneWidget);
     expect(find.text('History'), findsOneWidget);
     expect(find.text('Guide'), findsOneWidget);
   });

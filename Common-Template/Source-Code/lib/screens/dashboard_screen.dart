@@ -3,9 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../widgets/app_status_pill.dart';
 
 class DashboardScreen extends StatelessWidget {
-  const DashboardScreen({super.key, required this.onCalculate});
+  const DashboardScreen({super.key, required this.onCreateDelivery});
 
-  final VoidCallback onCalculate;
+  final VoidCallback onCreateDelivery;
 
   @override
   Widget build(BuildContext context) {
@@ -71,13 +71,13 @@ class DashboardScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 18),
                 FilledButton.icon(
-                  onPressed: onCalculate,
+                  onPressed: onCreateDelivery,
                   style: FilledButton.styleFrom(
                     backgroundColor: Colors.white,
                     foregroundColor: colors.primary,
                   ),
-                  icon: const Icon(Icons.calculate),
-                  label: const Text('Start calculation'),
+                  icon: const Icon(Icons.local_shipping_outlined),
+                  label: const Text('Create delivery'),
                 ),
               ],
             ),
