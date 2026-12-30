@@ -84,9 +84,9 @@ class RouteScreen extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           FilledButton.icon(
-            onPressed: () {},
+            onPressed: () => context.go('/route/map'),
             icon: const Icon(Icons.navigation_outlined),
-            label: const Text('Start Central Market route'),
+            label: const Text('Open route map'),
           ),
         ],
       ),

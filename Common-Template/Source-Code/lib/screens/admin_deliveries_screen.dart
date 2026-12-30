@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:go_router/go_router.dart';
 import '../services/area_grouping_service.dart';
+import '../services/delivery_data.dart';
 
 class AdminDeliveriesScreen extends StatelessWidget {
   const AdminDeliveriesScreen({super.key});
@@ -7,40 +9,20 @@ class AdminDeliveriesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final deliveries = const [
-      DeliveryForGrouping(
-        id: '#1024',
-        area: 'Central Market',
-        postalCode: '110001',
-        latitude: 28.6328,
-        longitude: 77.2197,
-      ),
-      DeliveryForGrouping(
-        id: '#1028',
-        area: 'Central Market',
-        postalCode: '110001',
-        latitude: 28.6350,
-        longitude: 77.2210,
-      ),
-      DeliveryForGrouping(
-        id: '#1031',
-        area: 'Station Road',
-        postalCode: '110002',
-        latitude: 28.6450,
-        longitude: 77.2150,
-      ),
-      DeliveryForGrouping(
-        id: '#1034',
-        area: 'Old Town',
-        postalCode: '110006',
-        latitude: 28.6507,
-        longitude: 77.2334,
-      ),
-    ];
+    final deliveries = DeliveryData.deliveries;
     final groups = AreaGroupingService.group(deliveries);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('All deliveries')),
+      appBar: AppBar(
+        title: const Text('All deliveries'),
+        actions: [
+          IconButton(
+            tooltip: 'Open delivery map',
+            onPressed: () => context.go('/admin/map'),
+            icon: const Icon(Icons.map_outlined),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [

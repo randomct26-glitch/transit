@@ -5,15 +5,23 @@ class DeliveryForGrouping {
     required this.id,
     required this.area,
     required this.postalCode,
-    required this.latitude,
-    required this.longitude,
+    this.customerName,
+    this.address,
+    this.latitude,
+    this.longitude,
+    this.completed = false,
+    this.next = false,
   });
 
   final String id;
   final String area;
   final String postalCode;
-  final double latitude;
-  final double longitude;
+  final String? customerName;
+  final String? address;
+  final double? latitude;
+  final double? longitude;
+  final bool completed;
+  final bool next;
 }
 
 class DeliveryAreaGroup {
@@ -45,6 +53,12 @@ abstract final class AreaGroupingService {
 
       remaining.removeWhere((delivery) {
         if (!_sameAreaOrPostal(seed, delivery)) return false;
+        if (seed.latitude == null ||
+            seed.longitude == null ||
+            delivery.latitude == null ||
+            delivery.longitude == null) {
+          return false;
+        }
         final distance = haversineKm(
           seed.latitude,
           seed.longitude,
