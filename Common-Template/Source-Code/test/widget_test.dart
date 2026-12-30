@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:rainwater_calculator/app.dart';
+import 'package:transitzone/app.dart';
 
 void main() {
   testWidgets('App shell renders navigation', (tester) async {
-    await tester.pumpWidget(const RainWaterApp());
-    expect(find.text('RainWater'), findsOneWidget);
+    await tester.pumpWidget(const TransitzoneApp());
+    expect(find.text('Transitzone'), findsOneWidget);
     expect(find.text('Calculate'), findsOneWidget);
     expect(find.text('History'), findsOneWidget);
     expect(find.text('Guide'), findsOneWidget);
