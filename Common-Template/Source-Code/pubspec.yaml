@@ -32,8 +32,6 @@ dependencies:
     sdk: flutter
   material_ui: ^1.14.0
   shared_preferences: ^2.5.3
-
-  material_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter
